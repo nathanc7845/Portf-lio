@@ -1,0 +1,382 @@
+:root {
+    --bg-color: #131313;
+    --text-color: #ecf0f1;
+    --accent-color: #19fff9;
+    --secondary-accent: #ffffff;
+    --neon-color: #19fff9;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    
+    img {
+        height: 30px;
+        padding-right: 7px;
+        vertical-align: middle;
+    }
+}
+
+.title {
+    b {
+        color: #19fff9;
+        margin-right: 5px;
+    }
+
+    a {
+        color: white;
+        text-decoration: none;
+    }
+
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.5em;
+    height: 36px;
+    display: flex;
+    align-items: center;
+}
+
+header {
+    background-color: #131313;
+    margin: 0;
+    padding: 10px 20px;
+    font-family: 'Source Sans Pro';
+    position: fixed;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    z-index: 100;
+    top: 0;
+    left: 0;
+}
+
+.left-content {
+    display: flex;
+    align-items: center;
+    height: 36px;
+}
+
+.container {
+    padding: 0;
+    display: flex;
+    height: 100vh;
+    padding-top: 60px;
+    box-sizing: border-box;
+    align-items: center;
+}
+
+.left-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 50px;
+    margin-top: 0;
+    text-align: justify;
+    padding-right: 20px;
+}
+
+.right-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-image {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 20px var(--neon-color), 0 0 40px var(--neon-color), 0 0 60px var(--neon-color);
+    animation: pulse 2s infinite;
+
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 0 20px var(--neon-color), 0 0 40px var(--neon-color), 0 0 60px var(--neon-color);
+        }
+
+        50% {
+            box-shadow: 0 0 25px var(--neon-color), 0 0 50px var(--neon-color), 0 0 75px var(--neon-color);
+        }
+
+        100% {
+            box-shadow: 0 0 20px var(--neon-color), 0 0 40px var(--neon-color), 0 0 60px var(--neon-color);
+        }
+    }
+}
+
+h1 {
+    font-size: 35px;
+    margin-top: 0;
+    margin-bottom: 0;
+    color: var(--text-color);
+}
+
+h2 {
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 0;
+    color: var(--text-color);
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 1.1rem;
+}
+
+.skills {
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+
+    h2 {
+        margin-bottom: 0;
+        margin-right: 0.5rem;
+    }
+
+    .skill-text {
+        font-size: 20px;
+        height: 28px;
+        color: var(--accent-color);
+    }
+}
+
+@media (max-width: 1024px) {
+    .container {
+        padding: 20px;
+        padding-top: 80px;
+    }
+    
+    .left-section {
+        margin-left: 20px;
+    }
+    
+    .profile-image {
+        width: 250px;
+        height: 250px;
+    }
+    
+    h1 {
+        font-size: 30px;
+    }
+    
+    .skills .skill-text {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    header {
+        padding: 10px 15px;
+    }
+
+    .logo img {
+        height: 28px;
+    }
+    
+    .title {
+        font-size: 1.3em;
+        height: 28px;
+    }
+
+    .left-content {
+        height: 28px;
+    }
+
+    .menu-toggle {
+        padding-left: 0;
+    }
+ 
+    .container {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+        gap: 30px;
+    }
+
+    .left-section,
+    .right-section {
+        flex: none;
+        width: 100%;
+        margin: 0;
+        padding: 0 20px;
+    }
+    
+    .left-section {
+        text-align: center;
+        justify-content: center;
+        order: 1;
+        padding-bottom: 0;
+    }
+    
+    .right-section {
+        justify-content: center;
+        align-items: center;
+        order: 0;
+        padding: 0;
+    }
+
+    .profile-image {
+        width: 180px;
+        height: 180px;
+        margin: 0;
+    }
+
+    h1 {
+        font-size: 26px;
+        margin-bottom: 5px;
+    }
+
+    h2 {
+        font-size: 16px;
+        margin-bottom: 5px;
+    }
+
+    p {
+        font-size: 0.9rem;
+        margin: 0 auto;
+        max-width: 90%;
+    }
+
+    .skills {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 0;
+
+        h2 {
+            margin-right: 0;
+            margin-bottom: 2px;
+        }
+        
+        .skill-text {
+            font-size: 16px;
+            height: 24px;
+        }
+    }
+}
+
+@media (max-width: 640px) {
+    .container {
+        gap: 25px;
+    }
+    
+    .profile-image {
+        width: 170px;
+        height: 170px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        overflow: hidden;
+        height: 100vh;
+    }
+    
+    header {
+        padding: 8px 12px;
+    }
+    
+    .logo img {
+        height: 24px;
+        padding-right: 5px;
+    }
+    
+    .title {
+        font-size: 1.2em;
+        height: 24px;
+    }
+    
+    .left-content {
+        height: 24px;
+    }
+    
+    .container {
+        height: 100vh;
+        gap: 20px;
+    }
+    
+    .profile-image {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+@media (max-width: 320px) {
+    header {
+        padding: 6px 10px;
+    }
+    
+    .logo img {
+        height: 22px;
+        padding-right: 4px;
+    }
+    
+    .title {
+        font-size: 1.1em;
+        height: 22px;
+    }
+    
+    .left-content {
+        height: 22px;
+    }
+    
+    .container {
+        padding-top: 80px;
+    }
+    
+    .right-section {
+        padding: 10px 0;
+    }
+    
+    .profile-image {
+        width: 110px;
+        height: 110px;
+    }
+    
+    h1 {
+        font-size: 20px;
+    }
+    
+    p {
+        font-size: 0.75rem;
+    }
+}
+
+.menu-rol {
+    position: relative;
+    width: 60px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.left-content {
+    display: flex;
+    align-items: center;
+}

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.cdnfonts.com/css/poppins" rel="stylesheet">
+    <link rel="shortcut icon" type="imagex/png" href="../img/logo.ico">
+    <title>Conversor Binário e Decimal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #131313;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            color: #fff;
+            padding: 2rem;
+        }
+
+        h1 {
+            color: #ffffff;
+            margin-bottom: 2rem;
+        }
+
+        .container {
+
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2rem 3rem;
+            width: 100%;
+            max-width: 400px;
+
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            border: none;
+            color: #00c3ff;
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.5rem 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: #f3f3f3;
+            border-bottom-color: #ffffff;
+        }
+
+        .tab-content {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .tab-content.active {
+            display: flex;
+        }
+
+        label {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 6px;
+            background-color: #333;
+            color: white;
+        }
+
+        input[type="submit"] {
+            padding: 10px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 6px;
+            background-color: #00c3ff;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #009acb;
+        }
+
+        #resultado {
+            margin-top: 1.5rem;
+            font-size: 1.3rem;
+            color: #00ff88;
+            min-height: 1.5em;
+        }
+
+        .erro {
+            color: #ff4c4c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Conversor Binário & Decimal</h1>
+
+    <div class="container">
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="decimalToBin">Decimal → Binário</button>
+            <button class="tab-btn" data-tab="binToDecimal">Binário → Decimal</button>
+        </div>
+
+        <div id="decimalToBin" class="tab-content active">
+            <label for="decimalInput">Digite um número decimal:</label>
+            <input type="number" id="decimalInput" min="0" placeholder="Ex: 150" />
+            <input type="submit" id="btnDecimalToBin" value="Converter" />
+            <div id="resultadoDecimalToBin">---</div>
+        </div>
+
+        <div id="binToDecimal" class="tab-content">
+            <label for="binarioInput">Digite um número binário:</label>
+            <input type="text" id="binarioInput" placeholder="Ex: 10010110" />
+            <input type="submit" id="btnBinToDecimal" value="Converter" />
+            <div id="resultadoBinToDecimal">---</div>
+        </div>
+
+    </div>
+
+    <script>
+
+        const tabs = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabs.forEach(b => b.classList.remove('active'));
+                contents.forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+                document.getElementById('resultadoDecimalToBin').textContent = '---';
+                document.getElementById('resultadoBinToDecimal').textContent = '---';
+                document.getElementById('decimalInput').value = '';
+                document.getElementById('binarioInput').value = '';
+            });
+        });
+
+        const decimalInput = document.getElementById('decimalInput');
+        const btnDecimalToBin = document.getElementById('btnDecimalToBin');
+        const resultadoDecimalToBin = document.getElementById('resultadoDecimalToBin');
+
+        btnDecimalToBin.addEventListener('click', () => {
+            let num = parseInt(decimalInput.value);
+            if (isNaN(num) || num < 0) {
+                resultadoDecimalToBin.innerHTML = '<span class="erro">Digite um número decimal válido &ge; 0.</span>';
+                return;
+            }
+
+            let potencia = 1;
+            while (potencia <= num) {
+                potencia *= 2;
+            }
+            potencia /= 2;
+
+            let bin = '';
+            let resto = num;
+
+            while (potencia >= 1) {
+                if (resto >= potencia) {
+                    resto -= potencia;
+                    bin += '1';
+                } else {
+                    bin += '0';
+                }
+                potencia /= 2;
+            }
+
+            bin = bin.replace(/^0+/, '') || '0';
+
+            resultadoDecimalToBin.textContent = `Binário: ${bin}`;
+        });
+
+        const binarioInput = document.getElementById('binarioInput');
+        const btnBinToDecimal = document.getElementById('btnBinToDecimal');
+        const resultadoBinToDecimal = document.getElementById('resultadoBinToDecimal');
+
+        btnBinToDecimal.addEventListener('click', () => {
+            const bin = binarioInput.value.trim();
+
+            if (!/^[01]+$/.test(bin)) {
+                resultadoBinToDecimal.innerHTML = '<span class="erro">Digite apenas 0 e 1.</span>';
+                return;
+            }
+
+            let decimal = 0;
+            for (let i = 0; i < bin.length; i++) {
+                const bit = parseInt(bin[i]);
+                const expoente = bin.length - i - 1;
+                decimal += bit * Math.pow(2, expoente);
+            }
+
+            resultadoBinToDecimal.textContent = `Decimal: ${decimal}`;
+        });
+    </script>
+</body>
+
+</html>

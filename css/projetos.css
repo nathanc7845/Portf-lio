@@ -1,0 +1,153 @@
+body {
+    font-family: 'Source Sans Pro';
+    background-color: #131313;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+
+
+main {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #303032;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#projetos {
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    width: 100%; 
+}
+
+.projeto { 
+    border-radius: 5px;
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    transition: transform 0.2s;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.projeto img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-projeto {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 15px;
+    background-color: #000000;
+    color: white;
+    text-decoration: none; 
+    border-radius: 5px; 
+    transition: background-color 0.3s, transform 0.2s; 
+}
+
+.btn-projeto:hover {
+    background-color: #0f0f0f;
+    transform: scale(1.05);
+}
+
+h1 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+}
+
+@media (max-width: 1024px) {
+    .container {
+        width: 95%;
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    main {
+        padding: 10px;
+        margin-top: 70px;
+    }
+    
+    .container {
+        padding: 15px;
+        margin: 15px auto;
+    }
+    
+    h1 {
+        margin-top: 20px;
+        font-size: 2rem;
+    }
+    
+    .projeto {
+        width: 100%;
+        max-width: 500px;
+    }
+    
+    .btn-projeto {
+        padding: 8px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 1.2em;
+    }
+    
+    .logo img {
+        height: 24px;
+    }
+    
+    main {
+        margin-top: 60px;
+    }
+    
+    .container {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+    
+    .btn-projeto {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .title {
+        font-size: 1.1em;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .container {
+        padding: 8px;
+    }
+}
